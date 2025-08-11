@@ -207,6 +207,7 @@ export class Api extends TypedEmitter<IAllEvents> {
       return;
     }
 
+
     switch (data.id) {
       case DeviceEvents.GarageDoorCover:
         this.emit(ApiEvents.Door, (data as GarageDoorStatePayload).state === GarageDoorStates.Closed, (data as GarageDoorStatePayload).position);

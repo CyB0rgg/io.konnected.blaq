@@ -14,7 +14,46 @@ module.exports = class BlaqDriver extends Homey.Driver {
   }
 
   async onPair(session: Homey.Driver.PairSession): Promise<void> {
-    let device: { name: string, data: { id: string, address: string; port: number; }, settings: { username: string, password: string; } };
+    let device: { name: string, data: { id: string, address: string; port: number; isManual?: boolean; }, settings: { username: string, password: string; } };
+    let discoveryMethod: 'auto' | 'manual' = 'auto';
+    let manualDeviceData: { ipAddress: string, port: number, deviceName?: string } | null = null;
+
+    // Handle discovery method selection
+    session.setHandler('discovery_method_selected', async (method: 'auto' | 'manual') => {
+      discoveryMethod = method;
+      if (method === 'auto') {
+        await session.showView('list_devices');
+      } else {
+        await session.showView('manual_ip_input');
+      }
+    });
+
+    // Handle manual IP input
+    session.setHandler('manual_ip_input', async (data: { ipAddress: string, port: number, deviceName?: string }) => {
+      manualDeviceData = data;
+      
+      // Create device object for manual entry - always create it first
+      device = {
+        name: data.deviceName || `blaQ Device (${data.ipAddress})`,
+        data: {
+          id: `manual_${data.ipAddress.replace(/\./g, '_')}_${data.port}`,
+          address: data.ipAddress,
+          port: data.port,
+        },
+        settings: {
+          username: '',
+          password: '',
+        },
+      };
+      
+      // Always go to loading view for consistent authentication flow
+      await session.showView('loading');
+    });
+
+    // Handle back navigation from manual IP input
+    session.setHandler('back_to_discovery_method', async () => {
+      await session.showView('discovery_method');
+    });
 
     session.setHandler('list_devices', async () => this.onPairListDevices());
 
@@ -33,7 +72,11 @@ module.exports = class BlaqDriver extends Homey.Driver {
       device = data[0];
     });
 
-    session.setHandler('add_device', async () =>{
+    session.setHandler('add_device', async () => {
+      // For manual devices, mark them for post-creation connection
+      if (device.data.id.startsWith('manual_')) {
+        device.data.isManual = true;
+      }
       return device;
     });
 

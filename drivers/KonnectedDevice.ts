@@ -135,7 +135,15 @@ export class KonnectedDevice extends Homey.Device {
       this.api.username = newSettings.username as string;
       this.api.password = newSettings.password as string;
 
-      this.api.connect().then(async () => {
+      // Get device data for connection details (needed for manual devices)
+      const deviceData = this.getData();
+      
+      this.api.connect({
+        ipAddress: deviceData.address,
+        port: deviceData.port,
+        username: newSettings.username as string,
+        password: newSettings.password as string,
+      }).then(async () => {
         await this.setAvailable();
       }).catch(async (error: Error) => {
         await this.setUnavailable(error.message);
@@ -167,22 +175,43 @@ export class KonnectedDevice extends Homey.Device {
     await this.connect(discoveryResult);
   }
 
-  async connect(discoveryResult: Homey.DiscoveryResult): Promise<void> {
-    if (discoveryResult.id !== this.getData().id) {
-      this.log('Discovery result does not match device id, ignoring.');
-      return;
+  async connect(discoveryResult?: Homey.DiscoveryResult): Promise<void> {
+    let details: { address: string, port: number, id: string };
+    
+    if (discoveryResult) {
+      // Discovery-based connection
+      if (discoveryResult.id !== this.getData().id) {
+        this.log('Discovery result does not match device id, ignoring.');
+        return;
+      }
+      details = discoveryResult as unknown as { address: string, port: number, id: string };
+    } else {
+      // Manual connection using stored device data
+      const deviceData = this.getData();
+      details = {
+        address: deviceData.address,
+        port: deviceData.port,
+        id: deviceData.id
+      };
     }
 
-    const details: { address: string, port: number, id: string } = discoveryResult as unknown as { address: string, port: number, id: string };
     this.log('Connecting:', { ipAddress: details.address, port: details.port, id: details.id });
+
+    // Get credentials with proper defaults
+    const username = this.getSetting('username') || '';
+    const password = this.getSetting('password') || '';
 
     await this.api.connect({
       ipAddress: details.address,
       port: details.port,
-      username: this.getSetting('username'),
-      password: this.getSetting('password'),
+      username: username,
+      password: password,
     }).catch(async (error) => {
       if (error instanceof Konnected.Errors.UnauthorizedError) {
+        // For manual devices, provide more specific error message
+        if (details.id.startsWith('manual_') && (!username || !password)) {
+          throw new Error('Authentication required. Please configure username and password in device settings.');
+        }
         throw new Error(this.app.locale.UNAUTHORISED);
       }
 
@@ -190,7 +219,50 @@ export class KonnectedDevice extends Homey.Device {
     });
 
     this.log('Connected:', { ipAddress: details.address, port: details.port, id: details.id });
+    
     await this.setAvailable();
+  }
+
+  /**
+   * Connect to manually configured device on initialization
+   */
+  async connectManual(): Promise<void> {
+    await this.connect();
+  }
+
+  /**
+   * Trigger manual device connection by simulating discovery
+   */
+  async triggerManualConnection(): Promise<void> {
+    const deviceData = this.getData();
+    if (deviceData.id.startsWith('manual_')) {
+      this.log('Triggering manual device connection...');
+      // Simulate discovery result for manual device
+      const mockDiscoveryResult = {
+        id: deviceData.id,
+        address: deviceData.address,
+        port: deviceData.port,
+        lastSeen: new Date(),
+        host: deviceData.address,
+        name: `manual_${deviceData.address}`,
+        fullname: `manual_${deviceData.address}._tcp.local`,
+        txt: {
+          friendly_name: this.getName(),
+          mac: deviceData.id.replace('manual_', ''),
+          platform: 'manual',
+          project_name: 'konnected.garage-door',
+          web_api: 'true'
+        }
+      };
+      
+      try {
+        await this.connect(mockDiscoveryResult as any);
+      } catch (error) {
+        this.log('Manual device connection failed:', error);
+        const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
+        await this.setUnavailable(`Connection failed: ${errorMessage}`);
+      }
+    }
   }
 
 }

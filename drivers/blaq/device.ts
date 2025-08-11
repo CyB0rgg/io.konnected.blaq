@@ -16,6 +16,30 @@ class Device extends KonnectedDevice {
     this.api.on(Konnected.Events.Log, (message: string) => this.log(message));
     this.api.on(Konnected.Events.Error, (error: Error) => this.log(error?.message || 'An error occurred.'));
 
+    // Check if this is a manual device that needs connection triggering
+    const deviceData = this.getData();
+    if (deviceData.id.startsWith('manual_')) {
+      // Trigger connection after a short delay to allow device initialization to complete
+      this.homey.setTimeout(async () => {
+        try {
+          await this.triggerManualConnection();
+          // Query sync status after manual connection is established
+          this.homey.setTimeout(async () => {
+            try {
+              const syncStatus = await this.api.isSynced();
+              await this.setCapabilityValue(Capabilities.Alarm.NotSynced, !syncStatus);
+              this.log('Manual device sync status set:', { synced: syncStatus, capability: !syncStatus });
+            } catch (error) {
+              this.log('Failed to query sync status for manual device:', error);
+            }
+          }, 3000); // Additional delay after connection
+          
+        } catch (error) {
+          this.log('Failed to trigger manual connection:', error);
+        }
+      }, 2000);
+    }
+
     // Garage Door
     this.registerGarageDoorSync();
 
@@ -46,6 +70,12 @@ class Device extends KonnectedDevice {
     this.registerAlarmListener(Capabilities.Alarm.NotSynced, Konnected.Alarms.Synced, true);
     this.registerAlarmListener(Capabilities.Alarm.Obstruction, Konnected.Alarms.ObstructionDetected);
     this.registerAlarmListener(Capabilities.Alarm.WallButton, Konnected.Alarms.WallButtonPressed);
+
+    // Set initial sync status to ensure it's not stuck at default value
+    // This will be updated by SSE events once connection is established
+    this.setCapabilityValue(Capabilities.Alarm.NotSynced, true).catch(() => {
+      // Ignore errors during initialization
+    });
 
     this.log(`${this.getName()} has been initialized.`);
   }

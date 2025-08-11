@@ -299,18 +299,18 @@
         },
         "alarm_generic.not_synced": {
           "title": {
-            "en": "Not Synced",
-            "nl": "Niet gesynchroniseerd",
-            "de": "Nicht synchronisiert",
-            "fr": "Non synchronisé",
-            "it": "Non sincronizzato",
-            "sv": "Inte synkroniserad",
-            "no": "Ikke synkronisert",
-            "es": "No sincronizado",
-            "da": "Ikke synkroniseret",
-            "ru": "Не синхронизировано",
-            "pl": "Niesynchronizowany",
-            "ko": "동기화되지 않음"
+            "en": "Sync Issue",
+            "nl": "Synchronisatieprobleem",
+            "de": "Synchronisationsproblem",
+            "fr": "Problème de synchronisation",
+            "it": "Problema di sincronizzazione",
+            "sv": "Synkroniseringsproblem",
+            "no": "Synkroniseringsproblem",
+            "es": "Problema de sincronización",
+            "da": "Synkroniseringsproblem",
+            "ru": "Проблема синхронизации",
+            "pl": "Problem z synchronizacją",
+            "ko": "동기화 문제"
           }
         },
         "alarm_contact.wall_button": {
@@ -343,6 +343,9 @@
       },
       "pair": [
         {
+          "id": "discovery_method"
+        },
+        {
           "id": "list_devices",
           "template": "list_devices",
           "options": {
@@ -351,6 +354,9 @@
           "navigation": {
             "next": "loading"
           }
+        },
+        {
+          "id": "manual_ip_input"
         },
         {
           "id": "loading",

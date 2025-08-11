@@ -5,5 +5,29 @@
     "addressChanged": "Device address changed, reconnecting...",
     "lastSeenChanged": "Device no longer available, reconnecting..."
   },
-  "unauthorised": "Unauthorised. Please check your username and password."
+  "unauthorised": "Unauthorised. Please check your username and password.",
+  "discovery_method": {
+    "title": "Choose Discovery Method",
+    "auto": {
+      "title": "Automatic Discovery",
+      "description": "Automatically find blaQ devices on your network using mDNS discovery. This is the recommended method."
+    },
+    "manual": {
+      "title": "Manual IP Address",
+      "description": "Enter the IP address and port of your blaQ device manually. Use this if automatic discovery doesn't work."
+    },
+    "continue": "Continue"
+  },
+  "manual_ip": {
+    "title": "Enter Device Details",
+    "back": "← Back to discovery method",
+    "ip_label": "IP Address",
+    "ip_help": "Enter the IP address of your blaQ device on your local network",
+    "port_label": "Port",
+    "port_help": "Port number (usually 80 for HTTP)",
+    "name_label": "Device Name (Optional)",
+    "name_help": "Custom name for this device (will be auto-detected if left empty)",
+    "example_title": "Example:",
+    "continue": "Test Connection"
+  }
 }
