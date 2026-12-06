@@ -19,5 +19,8 @@
   },
   "1.2.0": {
     "en": "First release as GDO blaQ (re.bluco.gdoblaq), continuing the community io.konnected.blaq app: New: connect over the ESPHome native API (like Home Assistant) by entering the device's API encryption key in the device settings. This keeps the GDO blaQ's watchdog satisfied, so it no longer needs Home Assistant connected to avoid restarting, and it is immune to web server changes. Without a key the app keeps using the web server."
+  },
+  "1.2.1": {
+    "en": "\"Motor running\" now follows the door while it opens or closes (the opener's own motor sensor does not report on all models)."
   }
 }

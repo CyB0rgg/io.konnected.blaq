@@ -220,9 +220,16 @@ export class Api extends TypedEmitter<IAllEvents> {
     }
 
     switch (data.id) {
-      case DeviceEvents.GarageDoorCover:
-        this.emit(ApiEvents.Door, (data as GarageDoorStatePayload).state === GarageDoorStates.Closed, (data as GarageDoorStatePayload).position);
+      case DeviceEvents.GarageDoorCover: {
+        const cover = data as GarageDoorStatePayload & { current_operation?: string };
+        this.emit(ApiEvents.Door, cover.state === GarageDoorStates.Closed, cover.position);
+        // The opener's own "Motor" sensor does not toggle on every model (Security+ 2.0 openers
+        // tested report it as permanently off), but the cover reports OPENING/CLOSING while moving.
+        if (typeof cover.current_operation === 'string') {
+          this.emit(Alarms.Motor, cover.current_operation === 'OPENING' || cover.current_operation === 'CLOSING');
+        }
         break;
+      }
 
       case DeviceEvents.GarageLight:
         this.emit(Switches.Light, (data as GarageLightStatePayload).state === OnOff.On);

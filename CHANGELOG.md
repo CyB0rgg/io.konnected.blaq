@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.1] - 2026-12-06
+
+### Fixed
+- **Motor running** stayed off while the door moved: the GDO blaQ's "Motor" binary sensor does not toggle on
+  every opener (permanently off on the Security+ 2.0 opener tested). The capability now also follows the cover's
+  `current_operation` (OPENING / CLOSING / IDLE), on both the web server and the native API transport.
+
 ## [1.2.0] - 2026-12-06
 
 ### Changed

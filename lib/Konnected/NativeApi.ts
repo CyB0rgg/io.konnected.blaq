@@ -133,7 +133,8 @@ export class NativeApi extends Api {
     switch (domain) {
       case 'cover': {
         const position = typeof state.position === 'number' ? state.position : 0;
-        payload = { id, value: position, position, state: position > 0 ? 'OPEN' : 'CLOSED' };
+        const operation = ['IDLE', 'OPENING', 'CLOSING'][state.currentOperation] || 'IDLE';
+        payload = { id, value: position, position, state: position > 0 ? 'OPEN' : 'CLOSED', current_operation: operation };
         break;
       }
       case 'light':
