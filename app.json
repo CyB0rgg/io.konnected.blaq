@@ -1,25 +1,25 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
-  "id": "io.konnected.blaq",
-  "version": "1.0.3",
+  "id": "re.bluco.gdoblaq",
+  "version": "1.2.0",
   "compatibility": ">=12.3.0",
   "sdk": 3,
   "platforms": [
     "local"
   ],
   "name": {
-    "en": "Konnected",
-    "nl": "Konnected",
-    "de": "Konnected",
-    "fr": "Konnected",
-    "it": "Konnected",
-    "sv": "Konnected",
-    "no": "Konnected",
-    "es": "Konnected",
-    "da": "Konnected",
-    "ru": "Konnected",
-    "pl": "Konnected",
-    "ko": "Konnected"
+    "en": "GDO blaQ",
+    "nl": "GDO blaQ",
+    "de": "GDO blaQ",
+    "fr": "GDO blaQ",
+    "it": "GDO blaQ",
+    "sv": "GDO blaQ",
+    "no": "GDO blaQ",
+    "es": "GDO blaQ",
+    "da": "GDO blaQ",
+    "ru": "GDO blaQ",
+    "pl": "GDO blaQ",
+    "ko": "GDO blaQ"
   },
   "description": {
     "en": "Control your garage door the smart way",
@@ -44,20 +44,21 @@
     "xlarge": "/assets/images/xlarge.png"
   },
   "author": {
-    "name": "Tim Bellette",
-    "email": "tim-bellette@users.noreply.github.com"
-  },
-  "contributing": {
-    "donate": {
-      "githubSponsors": {
-        "username": "tim-bellette"
-      }
-    }
+    "name": "CyB0rgg",
+    "email": "dev@bluco.re"
   },
   "bugs": {
-    "url": "https://github.com/tim-bellette/io.konnected.blaq/issues"
+    "url": "https://github.com/CyB0rgg/re.bluco.gdoblaq/issues"
   },
-  "source": "https://github.com/tim-bellette/io.konnected.blaq",
+  "source": "https://github.com/CyB0rgg/re.bluco.gdoblaq",
+  "contributors": {
+    "developers": [
+      {
+        "name": "Tim Bellette (original io.konnected.blaq app)",
+        "email": "tim-bellette@users.noreply.github.com"
+      }
+    ]
+  },
   "drivers": [
     {
       "name": {
@@ -93,13 +94,27 @@
         "alarm_motion",
         "alarm_generic.obstruction",
         "alarm_running.motor",
-        "alarm_generic.not_synced",
-        "alarm_contact.wall_button",
+        "gdo_synced",
+        "alarm_generic.wall_button",
         "gdo_security_protocol"
       ],
       "capabilitiesOptions": {
         "onoff": {
-          "uiComponent": null
+          "uiComponent": null,
+          "title": {
+            "en": "Door open",
+            "nl": "Deur open",
+            "de": "Tor offen",
+            "fr": "Porte ouverte",
+            "it": "Porta aperta",
+            "sv": "Port öppen",
+            "no": "Port åpen",
+            "es": "Puerta abierta",
+            "da": "Port åben",
+            "ru": "Ворота открыты",
+            "pl": "Brama otwarta",
+            "ko": "문 열림"
+          }
         },
         "onoff.toggle_only": {
           "title": {
@@ -115,7 +130,8 @@
             "ru": "Только переключение",
             "pl": "Tylko przełączanie",
             "ko": "토글만"
-          }
+          },
+          "uiComponent": null
         },
         "onoff.light": {
           "title": {
@@ -135,19 +151,20 @@
         },
         "onoff.learn": {
           "title": {
-            "en": "Learn",
-            "nl": "Leren",
-            "de": "Lernen",
-            "fr": "Apprendre",
-            "it": "Imparare",
-            "sv": "Lära",
-            "no": "Lære",
-            "es": "Aprender",
-            "da": "Lære",
-            "ru": "Изучить",
-            "pl": "Nauczyć się",
-            "ko": "학습"
-          }
+            "en": "Learn remote",
+            "nl": "Afstandsbediening leren",
+            "de": "Fernbedienung anlernen",
+            "fr": "Apprendre une télécommande",
+            "it": "Apprendi telecomando",
+            "sv": "Lär in fjärrkontroll",
+            "no": "Lær fjernkontroll",
+            "es": "Aprender mando",
+            "da": "Lær fjernbetjening",
+            "ru": "Привязать пульт",
+            "pl": "Naucz pilota",
+            "ko": "리모컨 학습"
+          },
+          "uiComponent": null
         },
         "button.play_sound": {
           "title": {
@@ -167,18 +184,18 @@
         },
         "button.pre_close_warning": {
           "title": {
-            "en": "Pre Close Warning",
-            "nl": "Voorafgaande sluitwaarschuwing",
-            "de": "Vor dem Schließen Warnung",
+            "en": "Pre-close warning",
+            "nl": "Waarschuwing voor sluiten",
+            "de": "Warnung vor dem Schließen",
             "fr": "Avertissement avant fermeture",
-            "it": "Avviso pre chiusura",
+            "it": "Avviso prima della chiusura",
             "sv": "Varning före stängning",
-            "no": "Forvarsel før lukking",
-            "es": "Advertencia antes de cerrar",
+            "no": "Varsel før lukking",
+            "es": "Aviso antes de cerrar",
             "da": "Advarsel før lukning",
-            "ru": "Предварительное предупреждение закрытия",
+            "ru": "Предупреждение перед закрытием",
             "pl": "Ostrzeżenie przed zamknięciem",
-            "ko": "닫기 전 경고"
+            "ko": "닫힘 전 경고"
           }
         },
         "button.re_sync": {
@@ -251,34 +268,34 @@
         },
         "locked.remote": {
           "title": {
-            "en": "Remote Lock",
-            "nl": "Afstandsbediening slot",
-            "de": "Fernverriegelung",
-            "fr": "Verrouillage à distance",
-            "it": "Blocco remoto",
-            "sv": "Fjärrlås",
-            "no": "Fjernlås",
-            "es": "Bloqueo remoto",
-            "da": "Fjernlås",
-            "ru": "Дистанционная блокировка",
-            "pl": "Blokada zdalna",
-            "ko": "원격 잠금"
+            "en": "Remote lockout",
+            "nl": "Afstandsbediening blokkeren",
+            "de": "Fernbedienungssperre",
+            "fr": "Verrouillage des télécommandes",
+            "it": "Blocco telecomandi",
+            "sv": "Fjärrkontrollspärr",
+            "no": "Fjernkontrollsperre",
+            "es": "Bloqueo de mandos",
+            "da": "Fjernbetjeningslås",
+            "ru": "Блокировка пультов",
+            "pl": "Blokada pilotów",
+            "ko": "리모컨 잠금"
           }
         },
         "alarm_generic.obstruction": {
           "title": {
-            "en": "Obstruction",
-            "nl": "Belemmering",
-            "de": "Behinderung",
-            "fr": "Obstruction",
-            "it": "Ostruzione",
-            "sv": "Hinder",
-            "no": "Hindring",
-            "es": "Obstrucción",
-            "da": "Forhindring",
-            "ru": "Препятствие",
-            "pl": "Przeszkoda",
-            "ko": "장애물"
+            "en": "Obstruction detected",
+            "nl": "Obstakel gedetecteerd",
+            "de": "Hindernis erkannt",
+            "fr": "Obstacle détecté",
+            "it": "Ostacolo rilevato",
+            "sv": "Hinder upptäckt",
+            "no": "Hindring oppdaget",
+            "es": "Obstáculo detectado",
+            "da": "Forhindring registreret",
+            "ru": "Обнаружено препятствие",
+            "pl": "Wykryto przeszkodę",
+            "ko": "장애물 감지"
           }
         },
         "alarm_running.motor": {
@@ -297,36 +314,52 @@
             "ko": "모터 작동 중"
           }
         },
-        "alarm_generic.not_synced": {
+        "garagedoor_closed": {
           "title": {
-            "en": "Sync Issue",
-            "nl": "Synchronisatieprobleem",
-            "de": "Synchronisationsproblem",
-            "fr": "Problème de synchronisation",
-            "it": "Problema di sincronizzazione",
-            "sv": "Synkroniseringsproblem",
-            "no": "Synkroniseringsproblem",
-            "es": "Problema de sincronización",
-            "da": "Synkroniseringsproblem",
-            "ru": "Проблема синхронизации",
-            "pl": "Problem z synchronizacją",
-            "ko": "동기화 문제"
+            "en": "Garage door",
+            "nl": "Garagedeur",
+            "de": "Garagentor",
+            "fr": "Porte de garage",
+            "it": "Porta del garage",
+            "sv": "Garageport",
+            "no": "Garasjeport",
+            "es": "Puerta de garaje",
+            "da": "Garageport",
+            "ru": "Гаражные ворота",
+            "pl": "Brama garażowa",
+            "ko": "차고 문"
           }
         },
-        "alarm_contact.wall_button": {
+        "windowcoverings_set": {
           "title": {
-            "en": "Wall Button",
-            "nl": "Wandknop",
-            "de": "Wandknopf",
-            "fr": "Bouton mural",
-            "it": "Pulsante da parete",
-            "sv": "Väggknapp",
-            "no": "Veggbryter",
-            "es": "Botón de pared",
-            "da": "Vægknap",
-            "ru": "Настенная кнопка",
-            "pl": "Przycisk ścienny",
-            "ko": "벽면 버튼"
+            "en": "Door position",
+            "nl": "Deurpositie",
+            "de": "Torposition",
+            "fr": "Position de la porte",
+            "it": "Posizione della porta",
+            "sv": "Portposition",
+            "no": "Portposisjon",
+            "es": "Posición de la puerta",
+            "da": "Portposition",
+            "ru": "Положение ворот",
+            "pl": "Pozycja bramy",
+            "ko": "문 위치"
+          }
+        },
+        "alarm_generic.wall_button": {
+          "title": {
+            "en": "Wall button pressed",
+            "nl": "Wandknop ingedrukt",
+            "de": "Wandtaster gedrückt",
+            "fr": "Bouton mural appuyé",
+            "it": "Pulsante a parete premuto",
+            "sv": "Väggknapp tryckt",
+            "no": "Veggknapp trykket",
+            "es": "Botón de pared pulsado",
+            "da": "Vægknap trykket",
+            "ru": "Настенная кнопка нажата",
+            "pl": "Przycisk ścienny wciśnięty",
+            "ko": "벽 버튼 눌림"
           }
         }
       },
@@ -445,6 +478,58 @@
       "discovery": "konnected_blaq",
       "id": "blaq",
       "settings": [
+        {
+          "type": "group",
+          "label": {
+            "en": "ESPHome native API (recommended)",
+            "nl": "ESPHome native API (aanbevolen)",
+            "de": "ESPHome Native API (empfohlen)",
+            "fr": "API native ESPHome (recommandée)",
+            "it": "API nativa ESPHome (consigliata)",
+            "sv": "ESPHome native API (rekommenderas)",
+            "no": "ESPHome native API (anbefalt)",
+            "es": "API nativa de ESPHome (recomendada)",
+            "da": "ESPHome native API (anbefalet)",
+            "ru": "Нативный API ESPHome (рекомендуется)",
+            "pl": "Natywne API ESPHome (zalecane)",
+            "ko": "ESPHome 네이티브 API (권장)"
+          },
+          "children": [
+            {
+              "id": "api_encryption_key",
+              "type": "password",
+              "label": {
+                "en": "API encryption key",
+                "nl": "API-encryptiesleutel",
+                "de": "API-Verschlüsselungsschlüssel",
+                "fr": "Clé de chiffrement de l'API",
+                "it": "Chiave di crittografia API",
+                "sv": "API-krypteringsnyckel",
+                "no": "API-krypteringsnøkkel",
+                "es": "Clave de cifrado de la API",
+                "da": "API-krypteringsnøgle",
+                "ru": "Ключ шифрования API",
+                "pl": "Klucz szyfrowania API",
+                "ko": "API 암호화 키"
+              },
+              "value": "",
+              "hint": {
+                "en": "With a key the app connects over the ESPHome native API (port 6053), like Home Assistant does: it keeps the GDO blaQ's API watchdog satisfied, so the device no longer needs Home Assistant connected to avoid restarting, and it is not affected by web server changes. Leave empty to use the web server. The key is the device's API encryption key, shown in Home Assistant's ESPHome integration for this device.",
+                "nl": "Met een sleutel verbindt de app via de ESPHome native API (poort 6053), zoals Home Assistant. Leeg laten om de webserver te gebruiken.",
+                "de": "Mit einem Schlüssel verbindet sich die App über die ESPHome Native API (Port 6053), wie Home Assistant. Leer lassen, um den Webserver zu verwenden.",
+                "fr": "Avec une clé, l'application se connecte via l'API native ESPHome (port 6053), comme Home Assistant. Laisser vide pour utiliser le serveur web.",
+                "it": "Con una chiave l'app si collega tramite l'API nativa ESPHome (porta 6053), come Home Assistant. Lasciare vuoto per usare il server web.",
+                "sv": "Med en nyckel ansluter appen via ESPHome native API (port 6053), som Home Assistant. Lämna tomt för att använda webbservern.",
+                "no": "Med en nøkkel kobler appen til via ESPHome native API (port 6053), som Home Assistant. La stå tomt for å bruke webserveren.",
+                "es": "Con una clave la app se conecta mediante la API nativa de ESPHome (puerto 6053), como Home Assistant. Déjalo vacío para usar el servidor web.",
+                "da": "Med en nøgle forbinder appen via ESPHome native API (port 6053), som Home Assistant. Lad stå tomt for at bruge webserveren.",
+                "ru": "С ключом приложение подключается через нативный API ESPHome (порт 6053), как Home Assistant. Оставьте пустым для веб-сервера.",
+                "pl": "Z kluczem aplikacja łączy się przez natywne API ESPHome (port 6053), jak Home Assistant. Pozostaw puste, aby używać serwera WWW.",
+                "ko": "키가 있으면 Home Assistant처럼 ESPHome 네이티브 API(포트 6053)로 연결합니다. 웹 서버를 사용하려면 비워 두세요."
+              }
+            }
+          ]
+        },
         {
           "type": "group",
           "label": {
@@ -595,6 +680,70 @@
           }
         }
       ]
+    },
+    "gdo_synced": {
+      "type": "boolean",
+      "title": {
+        "en": "Synced",
+        "nl": "Gesynchroniseerd",
+        "de": "Synchronisiert",
+        "fr": "Synchronisé",
+        "it": "Sincronizzato",
+        "sv": "Synkroniserad",
+        "no": "Synkronisert",
+        "es": "Sincronizado",
+        "da": "Synkroniseret",
+        "ru": "Синхронизировано",
+        "pl": "Zsynchronizowano",
+        "ko": "동기화됨"
+      },
+      "desc": {
+        "en": "Whether the opener and the GDO blaQ share the same rolling code",
+        "nl": "Of de opener en de GDO blaQ dezelfde rolling code gebruiken",
+        "de": "Ob Antrieb und GDO blaQ denselben Rolling Code verwenden",
+        "fr": "Indique si la motorisation et le GDO blaQ partagent le même code tournant",
+        "it": "Indica se il motore e il GDO blaQ condividono lo stesso rolling code",
+        "sv": "Om öppnaren och GDO blaQ delar samma rullande kod",
+        "no": "Om åpneren og GDO blaQ deler samme rullerende kode",
+        "es": "Indica si el motor y el GDO blaQ comparten el mismo código variable",
+        "da": "Om åbneren og GDO blaQ deler samme rullende kode",
+        "ru": "Совпадает ли плавающий код привода и GDO blaQ",
+        "pl": "Czy napęd i GDO blaQ używają tego samego kodu zmiennego",
+        "ko": "개폐기와 GDO blaQ의 롤링 코드 일치 여부"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "insights": true,
+      "insightsTitleTrue": {
+        "en": "Synced",
+        "nl": "Gesynchroniseerd",
+        "de": "Synchronisiert",
+        "fr": "Synchronisé",
+        "it": "Sincronizzato",
+        "sv": "Synkroniserad",
+        "no": "Synkronisert",
+        "es": "Sincronizado",
+        "da": "Synkroniseret",
+        "ru": "Синхронизировано",
+        "pl": "Zsynchronizowano",
+        "ko": "동기화됨"
+      },
+      "insightsTitleFalse": {
+        "en": "Not synced",
+        "nl": "Niet gesynchroniseerd",
+        "de": "Nicht synchronisiert",
+        "fr": "Non synchronisé",
+        "it": "Non sincronizzato",
+        "sv": "Inte synkroniserad",
+        "no": "Ikke synkronisert",
+        "es": "No sincronizado",
+        "da": "Ikke synkroniseret",
+        "ru": "Не синхронизировано",
+        "pl": "Niezsynchronizowano",
+        "ko": "동기화 안 됨"
+      },
+      "icon": "/assets/icon.svg"
     }
   },
   "discovery": {

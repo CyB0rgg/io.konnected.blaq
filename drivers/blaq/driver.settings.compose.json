@@ -2,6 +2,58 @@
   {
     "type": "group",
     "label": {
+      "en": "ESPHome native API (recommended)",
+      "nl": "ESPHome native API (aanbevolen)",
+      "de": "ESPHome Native API (empfohlen)",
+      "fr": "API native ESPHome (recommandée)",
+      "it": "API nativa ESPHome (consigliata)",
+      "sv": "ESPHome native API (rekommenderas)",
+      "no": "ESPHome native API (anbefalt)",
+      "es": "API nativa de ESPHome (recomendada)",
+      "da": "ESPHome native API (anbefalet)",
+      "ru": "Нативный API ESPHome (рекомендуется)",
+      "pl": "Natywne API ESPHome (zalecane)",
+      "ko": "ESPHome 네이티브 API (권장)"
+    },
+    "children": [
+      {
+        "id": "api_encryption_key",
+        "type": "password",
+        "label": {
+          "en": "API encryption key",
+          "nl": "API-encryptiesleutel",
+          "de": "API-Verschlüsselungsschlüssel",
+          "fr": "Clé de chiffrement de l'API",
+          "it": "Chiave di crittografia API",
+          "sv": "API-krypteringsnyckel",
+          "no": "API-krypteringsnøkkel",
+          "es": "Clave de cifrado de la API",
+          "da": "API-krypteringsnøgle",
+          "ru": "Ключ шифрования API",
+          "pl": "Klucz szyfrowania API",
+          "ko": "API 암호화 키"
+        },
+        "value": "",
+        "hint": {
+          "en": "With a key the app connects over the ESPHome native API (port 6053), like Home Assistant does: it keeps the GDO blaQ's API watchdog satisfied, so the device no longer needs Home Assistant connected to avoid restarting, and it is not affected by web server changes. Leave empty to use the web server. The key is the device's API encryption key, shown in Home Assistant's ESPHome integration for this device.",
+          "nl": "Met een sleutel verbindt de app via de ESPHome native API (poort 6053), zoals Home Assistant. Leeg laten om de webserver te gebruiken.",
+          "de": "Mit einem Schlüssel verbindet sich die App über die ESPHome Native API (Port 6053), wie Home Assistant. Leer lassen, um den Webserver zu verwenden.",
+          "fr": "Avec une clé, l'application se connecte via l'API native ESPHome (port 6053), comme Home Assistant. Laisser vide pour utiliser le serveur web.",
+          "it": "Con una chiave l'app si collega tramite l'API nativa ESPHome (porta 6053), come Home Assistant. Lasciare vuoto per usare il server web.",
+          "sv": "Med en nyckel ansluter appen via ESPHome native API (port 6053), som Home Assistant. Lämna tomt för att använda webbservern.",
+          "no": "Med en nøkkel kobler appen til via ESPHome native API (port 6053), som Home Assistant. La stå tomt for å bruke webserveren.",
+          "es": "Con una clave la app se conecta mediante la API nativa de ESPHome (puerto 6053), como Home Assistant. Déjalo vacío para usar el servidor web.",
+          "da": "Med en nøgle forbinder appen via ESPHome native API (port 6053), som Home Assistant. Lad stå tomt for at bruge webserveren.",
+          "ru": "С ключом приложение подключается через нативный API ESPHome (порт 6053), как Home Assistant. Оставьте пустым для веб-сервера.",
+          "pl": "Z kluczem aplikacja łączy się przez natywne API ESPHome (port 6053), jak Home Assistant. Pozostaw puste, aby używać serwera WWW.",
+          "ko": "키가 있으면 Home Assistant처럼 ESPHome 네이티브 API(포트 6053)로 연결합니다. 웹 서버를 사용하려면 비워 두세요."
+        }
+      }
+    ]
+  },
+  {
+    "type": "group",
+    "label": {
       "en": "Local Web API Details",
       "nl": "Lokale Web API Details",
       "de": "Details zur lokalen Web-API",

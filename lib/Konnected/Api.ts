@@ -36,12 +36,13 @@ import { OnOff } from './Models/OnOff';
 import { SecurityProtocols } from './Models/SecurityProtocols';
 import { Switches, SwitchMappings } from './Models/Switches';
 import { UnauthorizedError } from './Models/Errors';
+import { EntityNameRegistry, normalizeEventId } from './EntityIds';
 
 export const DEFAULT_MAX_RETRY_COUNT = 5;
 
 export class Api extends TypedEmitter<IAllEvents> {
 
-  private _ipAddress: string = '';
+  protected _ipAddress: string = '';
   public get ipAddress(): string {
     return this._ipAddress;
   }
@@ -74,6 +75,9 @@ export class Api extends TypedEmitter<IAllEvents> {
   }
 
   private _eventSource: EventSource | null = null;
+
+  /** Entity names learned from the device, for firmware that uses name-based ids/URLs. */
+  private readonly _entityNames = new EntityNameRegistry();
 
   /**
    * Connects to the device using the provided options.
@@ -207,6 +211,13 @@ export class Api extends TypedEmitter<IAllEvents> {
       return;
     }
 
+    // Newer ESPHome firmware sends name-based ids (`cover/Garage Door`); map them to the
+    // object-id form (`cover-garage_door`) used by DeviceEvents, and remember the name
+    // so REST calls can use the matching name-based URL.
+    if (typeof data.id === 'string') {
+      this._entityNames.learn(data.id);
+      data.id = normalizeEventId(data.id);
+    }
 
     switch (data.id) {
       case DeviceEvents.GarageDoorCover:
@@ -618,7 +629,7 @@ export class Api extends TypedEmitter<IAllEvents> {
       },
     };
 
-    const response = await fetch(`${this.url}${endpoint}`, options);
+    const response = await this.fetchEndpoint(endpoint, '', options);
 
     if (response.status === 401) {
       return { response };
@@ -655,7 +666,7 @@ export class Api extends TypedEmitter<IAllEvents> {
       queryParameters += `${key}=${encodeURIComponent(value)}&`;
     }
 
-    const response = await fetch(`${this.url}${endpoint}?${queryParameters}`, options);
+    const response = await this.fetchEndpoint(endpoint, `?${queryParameters}`, options);
 
     if (response.status === 401) {
       return { response };
@@ -666,6 +677,22 @@ export class Api extends TypedEmitter<IAllEvents> {
     }
 
     return { response };
+  }
+
+  /**
+   * Fetches an endpoint, preferring the name-based URL used by newer ESPHome firmware
+   * (e.g. `/cover/Garage%20Door/open`) and falling back to the object-id URL used by
+   * older firmware (`/cover/garage_door/open`) when the device answers 404.
+   */
+  private async fetchEndpoint(endpoint: string, query: string, options: RequestInit): Promise<Response> {
+    const namePath = this._entityNames.toNamePath(endpoint);
+    if (namePath) {
+      const response = await fetch(`${this.url}${namePath}${query}`, options);
+      if (response.status !== 404) {
+        return response;
+      }
+    }
+    return fetch(`${this.url}${endpoint}${query}`, options);
   }
 
 }

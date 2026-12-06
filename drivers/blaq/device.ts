@@ -2,7 +2,7 @@
 
 import * as Konnected from '../../lib/Konnected';
 import { KonnectedDevice } from '../KonnectedDevice';
-import Capabilities from './Capabilities';
+import Capabilities, { RetiredCapabilities } from './Capabilities';
 
 class Device extends KonnectedDevice {
 
@@ -12,9 +12,14 @@ class Device extends KonnectedDevice {
   async onInit() {
     this.log(`${this.getName()} is initializing...`);
 
+    await this.migrateCapabilities();
+
+    // Transport: ESPHome native API when an encryption key is set, otherwise the web server.
+    this.api = this.createApi();
+
     // Logging
-    this.api.on(Konnected.Events.Log, (message: string) => this.log(message));
-    this.api.on(Konnected.Events.Error, (error: Error) => this.log(error?.message || 'An error occurred.'));
+    this.bindApi(() => this.api.on(Konnected.Events.Log, (message: string) => this.log(message)));
+    this.bindApi(() => this.api.on(Konnected.Events.Error, (error: Error) => this.log(error?.message || 'An error occurred.')));
 
     // Check if this is a manual device that needs connection triggering
     const deviceData = this.getData();
@@ -27,8 +32,8 @@ class Device extends KonnectedDevice {
           this.homey.setTimeout(async () => {
             try {
               const syncStatus = await this.api.isSynced();
-              await this.setCapabilityValue(Capabilities.Alarm.NotSynced, !syncStatus);
-              this.log('Manual device sync status set:', { synced: syncStatus, capability: !syncStatus });
+              await this.setCapabilityValue(Capabilities.Synced, syncStatus);
+              this.log('Manual device sync status set:', { synced: syncStatus });
             } catch (error) {
               this.log('Failed to query sync status for manual device:', error);
             }
@@ -67,17 +72,39 @@ class Device extends KonnectedDevice {
     // Alarms
     this.registerAlarmListener(Capabilities.Alarm.MotorRunning, Konnected.Alarms.Motor);
     this.registerAlarmListener(Capabilities.Alarm.Motion, Konnected.Alarms.MotionDetected);
-    this.registerAlarmListener(Capabilities.Alarm.NotSynced, Konnected.Alarms.Synced, true);
+    this.registerAlarmListener(Capabilities.Synced, Konnected.Alarms.Synced);
     this.registerAlarmListener(Capabilities.Alarm.Obstruction, Konnected.Alarms.ObstructionDetected);
     this.registerAlarmListener(Capabilities.Alarm.WallButton, Konnected.Alarms.WallButtonPressed);
 
-    // Set initial sync status to ensure it's not stuck at default value
-    // This will be updated by SSE events once connection is established
-    this.setCapabilityValue(Capabilities.Alarm.NotSynced, true).catch(() => {
-      // Ignore errors during initialization
-    });
-
     this.log(`${this.getName()} has been initialized.`);
+  }
+
+  /**
+   * Brings devices paired with an older app version in line with the current driver manifest:
+   * removes capabilities that were replaced (1.1.1: "Sync issue" alarm -> "Synced",
+   * wall button contact alarm -> pressed alarm), adds missing ones, and re-applies the
+   * manifest's capability options (titles, hidden UI components, maintenance actions),
+   * which Homey otherwise only copies at pairing time.
+   */
+  private async migrateCapabilities(): Promise<void> {
+    for (const capability of RetiredCapabilities) {
+      if (this.hasCapability(capability)) {
+        await this.removeCapability(capability).catch((error) => this.log(`Could not remove ${capability}:`, error));
+      }
+    }
+
+    const manifest = this.driver.manifest as { capabilities?: string[], capabilitiesOptions?: Record<string, object> };
+    for (const capability of manifest.capabilities || []) {
+      if (!this.hasCapability(capability)) {
+        await this.addCapability(capability).catch((error) => this.log(`Could not add ${capability}:`, error));
+      }
+    }
+
+    for (const [capability, options] of Object.entries(manifest.capabilitiesOptions || {})) {
+      if (this.hasCapability(capability)) {
+        await this.setCapabilityOptions(capability, options).catch((error) => this.log(`Could not set options for ${capability}:`, error));
+      }
+    }
   }
 
   /**
@@ -125,11 +152,11 @@ class Device extends KonnectedDevice {
     });
 
     // Device updates
-    this.api.on(Konnected.Events.Door, async (isClosed: boolean, position: number) => {
+    this.bindApi(() => this.api.on(Konnected.Events.Door, async (isClosed: boolean, position: number) => {
       await this.setCapabilityValue(Capabilities.GarageDoor.Closed, isClosed);
       await this.setCapabilityValue(Capabilities.OnOff, !isClosed);
       await this.setCapabilityValue(Capabilities.GarageDoor.Position, position);
-    });
+    }));
   }
 
 }

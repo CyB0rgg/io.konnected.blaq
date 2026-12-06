@@ -32,13 +32,27 @@
     "alarm_motion",
     "alarm_generic.obstruction",
     "alarm_running.motor",
-    "alarm_generic.not_synced",
-    "alarm_contact.wall_button",
+    "gdo_synced",
+    "alarm_generic.wall_button",
     "gdo_security_protocol"
   ],
   "capabilitiesOptions": {
     "onoff": {
-      "uiComponent": null
+      "uiComponent": null,
+      "title": {
+        "en": "Door open",
+        "nl": "Deur open",
+        "de": "Tor offen",
+        "fr": "Porte ouverte",
+        "it": "Porta aperta",
+        "sv": "Port öppen",
+        "no": "Port åpen",
+        "es": "Puerta abierta",
+        "da": "Port åben",
+        "ru": "Ворота открыты",
+        "pl": "Brama otwarta",
+        "ko": "문 열림"
+      }
     },
     "onoff.toggle_only": {
       "title": {
@@ -54,7 +68,8 @@
         "ru": "Только переключение",
         "pl": "Tylko przełączanie",
         "ko": "토글만"
-      }
+      },
+      "uiComponent": null
     },
     "onoff.light": {
       "title": {
@@ -74,19 +89,20 @@
     },
     "onoff.learn": {
       "title": {
-        "en": "Learn",
-        "nl": "Leren",
-        "de": "Lernen",
-        "fr": "Apprendre",
-        "it": "Imparare",
-        "sv": "Lära",
-        "no": "Lære",
-        "es": "Aprender",
-        "da": "Lære",
-        "ru": "Изучить",
-        "pl": "Nauczyć się",
-        "ko": "학습"
-      }
+        "en": "Learn remote",
+        "nl": "Afstandsbediening leren",
+        "de": "Fernbedienung anlernen",
+        "fr": "Apprendre une télécommande",
+        "it": "Apprendi telecomando",
+        "sv": "Lär in fjärrkontroll",
+        "no": "Lær fjernkontroll",
+        "es": "Aprender mando",
+        "da": "Lær fjernbetjening",
+        "ru": "Привязать пульт",
+        "pl": "Naucz pilota",
+        "ko": "리모컨 학습"
+      },
+      "uiComponent": null
     },
     "button.play_sound": {
       "title": {
@@ -106,18 +122,18 @@
     },
     "button.pre_close_warning": {
       "title": {
-        "en": "Pre Close Warning",
-        "nl": "Voorafgaande sluitwaarschuwing",
-        "de": "Vor dem Schließen Warnung",
+        "en": "Pre-close warning",
+        "nl": "Waarschuwing voor sluiten",
+        "de": "Warnung vor dem Schließen",
         "fr": "Avertissement avant fermeture",
-        "it": "Avviso pre chiusura",
+        "it": "Avviso prima della chiusura",
         "sv": "Varning före stängning",
-        "no": "Forvarsel før lukking",
-        "es": "Advertencia antes de cerrar",
+        "no": "Varsel før lukking",
+        "es": "Aviso antes de cerrar",
         "da": "Advarsel før lukning",
-        "ru": "Предварительное предупреждение закрытия",
+        "ru": "Предупреждение перед закрытием",
         "pl": "Ostrzeżenie przed zamknięciem",
-        "ko": "닫기 전 경고"
+        "ko": "닫힘 전 경고"
       }
     },
     "button.re_sync": {
@@ -190,34 +206,34 @@
     },
     "locked.remote": {
       "title": {
-        "en": "Remote Lock",
-        "nl": "Afstandsbediening slot",
-        "de": "Fernverriegelung",
-        "fr": "Verrouillage à distance",
-        "it": "Blocco remoto",
-        "sv": "Fjärrlås",
-        "no": "Fjernlås",
-        "es": "Bloqueo remoto",
-        "da": "Fjernlås",
-        "ru": "Дистанционная блокировка",
-        "pl": "Blokada zdalna",
-        "ko": "원격 잠금"
+        "en": "Remote lockout",
+        "nl": "Afstandsbediening blokkeren",
+        "de": "Fernbedienungssperre",
+        "fr": "Verrouillage des télécommandes",
+        "it": "Blocco telecomandi",
+        "sv": "Fjärrkontrollspärr",
+        "no": "Fjernkontrollsperre",
+        "es": "Bloqueo de mandos",
+        "da": "Fjernbetjeningslås",
+        "ru": "Блокировка пультов",
+        "pl": "Blokada pilotów",
+        "ko": "리모컨 잠금"
       }
     },
     "alarm_generic.obstruction": {
       "title": {
-        "en": "Obstruction",
-        "nl": "Belemmering",
-        "de": "Behinderung",
-        "fr": "Obstruction",
-        "it": "Ostruzione",
-        "sv": "Hinder",
-        "no": "Hindring",
-        "es": "Obstrucción",
-        "da": "Forhindring",
-        "ru": "Препятствие",
-        "pl": "Przeszkoda",
-        "ko": "장애물"
+        "en": "Obstruction detected",
+        "nl": "Obstakel gedetecteerd",
+        "de": "Hindernis erkannt",
+        "fr": "Obstacle détecté",
+        "it": "Ostacolo rilevato",
+        "sv": "Hinder upptäckt",
+        "no": "Hindring oppdaget",
+        "es": "Obstáculo detectado",
+        "da": "Forhindring registreret",
+        "ru": "Обнаружено препятствие",
+        "pl": "Wykryto przeszkodę",
+        "ko": "장애물 감지"
       }
     },
     "alarm_running.motor": {
@@ -236,36 +252,52 @@
         "ko": "모터 작동 중"
       }
     },
-    "alarm_generic.not_synced": {
+    "garagedoor_closed": {
       "title": {
-        "en": "Sync Issue",
-        "nl": "Synchronisatieprobleem",
-        "de": "Synchronisationsproblem",
-        "fr": "Problème de synchronisation",
-        "it": "Problema di sincronizzazione",
-        "sv": "Synkroniseringsproblem",
-        "no": "Synkroniseringsproblem",
-        "es": "Problema de sincronización",
-        "da": "Synkroniseringsproblem",
-        "ru": "Проблема синхронизации",
-        "pl": "Problem z synchronizacją",
-        "ko": "동기화 문제"
+        "en": "Garage door",
+        "nl": "Garagedeur",
+        "de": "Garagentor",
+        "fr": "Porte de garage",
+        "it": "Porta del garage",
+        "sv": "Garageport",
+        "no": "Garasjeport",
+        "es": "Puerta de garaje",
+        "da": "Garageport",
+        "ru": "Гаражные ворота",
+        "pl": "Brama garażowa",
+        "ko": "차고 문"
       }
     },
-    "alarm_contact.wall_button": {
+    "windowcoverings_set": {
       "title": {
-        "en": "Wall Button",
-        "nl": "Wandknop",
-        "de": "Wandknopf",
-        "fr": "Bouton mural",
-        "it": "Pulsante da parete",
-        "sv": "Väggknapp",
-        "no": "Veggbryter",
-        "es": "Botón de pared",
-        "da": "Vægknap",
-        "ru": "Настенная кнопка",
-        "pl": "Przycisk ścienny",
-        "ko": "벽면 버튼"
+        "en": "Door position",
+        "nl": "Deurpositie",
+        "de": "Torposition",
+        "fr": "Position de la porte",
+        "it": "Posizione della porta",
+        "sv": "Portposition",
+        "no": "Portposisjon",
+        "es": "Posición de la puerta",
+        "da": "Portposition",
+        "ru": "Положение ворот",
+        "pl": "Pozycja bramy",
+        "ko": "문 위치"
+      }
+    },
+    "alarm_generic.wall_button": {
+      "title": {
+        "en": "Wall button pressed",
+        "nl": "Wandknop ingedrukt",
+        "de": "Wandtaster gedrückt",
+        "fr": "Bouton mural appuyé",
+        "it": "Pulsante a parete premuto",
+        "sv": "Väggknapp tryckt",
+        "no": "Veggknapp trykket",
+        "es": "Botón de pared pulsado",
+        "da": "Vægknap trykket",
+        "ru": "Настенная кнопка нажата",
+        "pl": "Przycisk ścienny wciśnięty",
+        "ko": "벽 버튼 눌림"
       }
     }
   },

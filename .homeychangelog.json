@@ -10,5 +10,14 @@
   },
   "1.0.3": {
     "en": "fix: add error handling when device pushes invalid JSON"
+  },
+  "1.1.0": {
+    "en": "Works again with GDO blaQ firmware 1.7.0 (ESPHome 2026.11), which renamed all device entities: state updates and commands had stopped. Older firmware keeps working. New: add a device by IP address when automatic discovery cannot reach it (other VLAN or subnet)."
+  },
+  "1.1.1": {
+    "en": "Clearer device page: \"Synced: Yes/No\" replaces the confusing \"Sync issue: No\", the main toggle is called \"Garage door\", the wall button shows pressed yes/no, Learn and Toggle Only are no longer on the main page (still available in flows), and Re-sync, Reset door timings, Restart and Factory reset moved to the maintenance actions."
+  },
+  "1.2.0": {
+    "en": "First release as GDO blaQ (re.bluco.gdoblaq), continuing the community io.konnected.blaq app: New: connect over the ESPHome native API (like Home Assistant) by entering the device's API encryption key in the device settings. This keeps the GDO blaQ's watchdog satisfied, so it no longer needs Home Assistant connected to avoid restarting, and it is immune to web server changes. Without a key the app keeps using the web server."
   }
 }

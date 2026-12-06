@@ -10,6 +10,49 @@ export class KonnectedDevice extends Homey.Device {
   api: Konnected.Api = new Konnected.Api();
 
   /**
+   * Every `this.api.on(...)` registration, kept so it can be re-applied when the transport
+   * changes (web server <-> ESPHome native API) without re-registering capability listeners,
+   * which call `this.api` at invocation time and so follow the switch automatically.
+   */
+  private readonly apiBindings: Array<() => void> = [];
+
+  protected bindApi(binding: () => void): void {
+    this.apiBindings.push(binding);
+    binding();
+  }
+
+  /** Native API when an encryption key is configured, otherwise the web server API. */
+  protected createApi(): Konnected.Api {
+    const key = String(this.getSetting('api_encryption_key') || '').trim();
+    if (key) {
+      return new Konnected.NativeApi(key);
+    }
+    const api = new Konnected.Api();
+    api.username = this.getSetting('username') || '';
+    api.password = this.getSetting('password') || '';
+    return api;
+  }
+
+  /** Replaces the transport, re-applies the API event bindings and reconnects. */
+  protected async switchTransport(): Promise<void> {
+    const lastAddress = this.api.ipAddress;
+    this.api.disconnect();
+    this.api.removeAllListeners();
+    this.api = this.createApi();
+    for (const binding of this.apiBindings) {
+      binding();
+    }
+    const data = this.getData();
+    await this.api.connect({
+      ipAddress: lastAddress || data.address,
+      port: data.port || 80,
+      username: this.getSetting('username') || '',
+      password: this.getSetting('password') || '',
+    });
+    await this.setAvailable();
+  }
+
+  /**
    * Registers synchronization for a switch capability between Homey and the device.
    *
    * This method sets up listeners to synchronize the state of a switch capability
@@ -32,9 +75,9 @@ export class KonnectedDevice extends Homey.Device {
     });
 
     // Listen for changes from device
-    this.api.on(sw, async (value: boolean) => {
+    this.bindApi(() => this.api.on(sw, async (value: boolean) => {
       await this.setCapabilityValue(capability, value);
-    });
+    }));
   }
 
   /**
@@ -51,9 +94,9 @@ export class KonnectedDevice extends Homey.Device {
       return;
     }
 
-    this.api.on(event, async (value: string | number | boolean | object) => {
+    this.bindApi(() => this.api.on(event, async (value: string | number | boolean | object) => {
       await this.setCapabilityValue(capability, value);
-    });
+    }));
 
     this.registerCapabilityListener(capability, listener);
   }
@@ -86,9 +129,9 @@ export class KonnectedDevice extends Homey.Device {
       return;
     }
 
-    this.api.on(alarm, async (value: boolean) => {
+    this.bindApi(() => this.api.on(alarm, async (value: boolean) => {
       await this.setCapabilityValue(capability, invert ? !value : value);
-    });
+    }));
   }
 
   /**
@@ -106,9 +149,9 @@ export class KonnectedDevice extends Homey.Device {
       return;
     }
 
-    this.api.on(event, async (value: number | string | boolean | object) => {
+    this.bindApi(() => this.api.on(event, async (value: number | string | boolean | object) => {
       await this.setCapabilityValue(capability, value);
-    });
+    }));
   }
 
   /**
@@ -128,6 +171,18 @@ export class KonnectedDevice extends Homey.Device {
     newSettings: { [key: string]: boolean | string | number | undefined | null };
     changedKeys: string[];
   }): Promise<string | void> {
+    if (changedKeys.includes('api_encryption_key')) {
+      await this.setUnavailable(this.app.locale.DEVICE.SETTINGS_UPDATED);
+      // Settings are persisted after onSettings resolves, so switch once they are saved.
+      this.homey.setTimeout(() => {
+        this.switchTransport().catch(async (error: Error) => {
+          this.log('Transport switch failed:', error.message);
+          await this.setUnavailable(error.message);
+        });
+      }, 500);
+      return;
+    }
+
     if (changedKeys.includes('username') || changedKeys.includes('password')) {
       this.api.disconnect();
 

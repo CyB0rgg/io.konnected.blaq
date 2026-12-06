@@ -1,3 +1,15 @@
+# GDO blaQ for Homey
+
+Homey app for the Konnected GDO blaQ garage door opener, maintained by CyB0rgg.
+
+This app continues **[io.konnected.blaq](https://github.com/tim-bellette/io.konnected.blaq)** by Tim Bellette
+(GPL-3.0), which has not been updated since March 2025. Changes since then: manual IP pairing for devices on
+another VLAN or subnet, compatibility with GDO blaQ firmware 1.7.0 / ESPHome 2026.x, an optional ESPHome native
+API connection (keeps the device's API watchdog satisfied without Home Assistant) and a cleaner device page.
+See [CHANGELOG.md](CHANGELOG.md). Not affiliated with Konnected Inc.
+
+---
+
 # blaQ Garage Door Opener for Homey
 
 ## Overview
