@@ -17,6 +17,7 @@ export const enum ApiEvents {
   Door = 'door',
   Log = 'log',
   Firmware = 'firmware',
+  WifiInfo = 'wifi_info',
 }
 export interface IApiEvents {
   [ApiEvents.Error]: (error: Error) => void | Promise<void>;
@@ -31,6 +32,7 @@ export interface IApiEvents {
   [ApiEvents.IPAddress]: (value: string) => void | Promise<void>;
   [ApiEvents.Log]: (message: string) => void | Promise<void>;
   [ApiEvents.Firmware]: (info: { projectName: string, projectVersion: string, esphomeVersion: string }) => void | Promise<void>;
+  [ApiEvents.WifiInfo]: (info: { ssid?: string, security?: string }) => void | Promise<void>;
 }
 
 export type IAllEvents = IApiEvents & SwitchEvents & AlarmEvents;

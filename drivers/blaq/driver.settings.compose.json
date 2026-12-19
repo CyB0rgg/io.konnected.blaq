@@ -137,5 +137,35 @@
         }
       }
     ]
+  },
+  {
+    "type": "group",
+    "label": {
+      "en": "Wi-Fi"
+    },
+    "children": [
+      {
+        "id": "wifi_ssid",
+        "type": "label",
+        "label": {
+          "en": "Network"
+        },
+        "value": "",
+        "hint": {
+          "en": "The SSID the GDO blaQ is connected to, as it reports it."
+        }
+      },
+      {
+        "id": "wifi_security",
+        "type": "label",
+        "label": {
+          "en": "Security"
+        },
+        "value": "",
+        "hint": {
+          "en": "Wi-Fi security as the GDO blaQ reports it. With the post-quantum build this includes the EAP-TLS version, key exchange (e.g. X25519MLKEM768), signature schemes (server/device) and cipher suite of the last login."
+        }
+      }
+    ]
   }
 ]

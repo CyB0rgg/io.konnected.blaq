@@ -133,6 +133,12 @@ export class NativeApi extends Api {
 
   private onEntityState(domain: string, name: string, key: string, state: any): void {
     const id = `${domain}/${name}`;
+
+    // Wi-Fi diagnostics published by our blaQ build (text sensors), shown in device settings.
+    if (domain === 'text_sensor' && typeof state?.state === 'string') {
+      if (name === 'WiFi SSID') this.emit(ApiEvents.WifiInfo, { ssid: state.state });
+      if (name === 'Wi-Fi Security') this.emit(ApiEvents.WifiInfo, { security: state.state });
+    }
     let payload: Record<string, unknown>;
 
     switch (domain) {

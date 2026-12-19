@@ -33,6 +33,15 @@ class Device extends KonnectedDevice {
       this.firmware = info;
       await this.checkFirmware();
     }));
+    // Wi-Fi: network and security as the blaQ reports them (our PQ build publishes both).
+    this.bindApi(() => this.api.on(Konnected.Events.WifiInfo, async (info: { ssid?: string, security?: string }) => {
+      const changes: Record<string, string> = {};
+      if (info.ssid !== undefined && info.ssid !== this.getSetting('wifi_ssid')) changes.wifi_ssid = info.ssid;
+      if (info.security !== undefined && info.security !== this.getSetting('wifi_security')) changes.wifi_security = info.security;
+      if (Object.keys(changes).length) {
+        await this.setSettings(changes).catch((error: Error) => this.log('Could not show Wi-Fi info:', error.message));
+      }
+    }));
     this.firmwareTimer = this.homey.setInterval(() => { this.checkFirmware().catch(() => undefined); }, FIRMWARE_CHECK_MS);
 
     // Check if this is a manual device that needs connection triggering

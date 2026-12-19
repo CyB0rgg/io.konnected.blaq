@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.3] - 2026-12-19
+
+### Added
+- **Wi-Fi in device settings.** A new "Wi-Fi" section shows the network (SSID) and security the GDO blaQ
+  reports through two text sensors, "WiFi SSID" and "Wi-Fi Security" (native API). Firmware that publishes
+  them (our post-quantum build) shows e.g. "WPA3-Enterprise | EAP-TLS TLSv1.3 X25519MLKEM768
+  ML-DSA-65/ML-DSA-65 TLS1-3-AES-256-GCM-SHA384". Stock firmware leaves the lines empty.
+
 ## [1.2.2] - 2026-12-19
 
 ### Added

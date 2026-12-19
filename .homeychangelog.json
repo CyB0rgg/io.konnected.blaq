@@ -25,5 +25,8 @@
   },
   "1.2.2": {
     "en": "Shows installed and latest GDO blaQ firmware in the device settings and tells you when Konnected publishes a newer build (notification and a flow trigger)."
+  },
+  "1.2.3": {
+    "en": "Device settings show the Wi-Fi network and Wi-Fi security the GDO blaQ reports (including post-quantum EAP-TLS details on builds that publish them)."
   }
 }
