@@ -107,5 +107,35 @@
         "value": ""
       }
     ]
+  },
+  {
+    "type": "group",
+    "label": {
+      "en": "Firmware"
+    },
+    "children": [
+      {
+        "id": "firmware_installed",
+        "type": "label",
+        "label": {
+          "en": "Installed"
+        },
+        "value": "",
+        "hint": {
+          "en": "What the GDO blaQ reports over the ESPHome native API."
+        }
+      },
+      {
+        "id": "firmware_latest",
+        "type": "label",
+        "label": {
+          "en": "Latest from Konnected"
+        },
+        "value": "",
+        "hint": {
+          "en": "Newest stable build for this model on github.com/konnected-io/konnected-esphome, checked on connect and daily. Homey only tells you; update with ESPHome."
+        }
+      }
+    ]
   }
 ]

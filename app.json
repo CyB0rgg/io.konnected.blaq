@@ -1,7 +1,7 @@
 {
   "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
   "id": "re.bluco.gdoblaq",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "compatibility": ">=12.3.0",
   "sdk": 3,
   "platforms": [
@@ -56,6 +56,44 @@
       {
         "name": "Tim Bellette (original io.konnected.blaq app)",
         "email": "tim-bellette@users.noreply.github.com"
+      }
+    ]
+  },
+  "flow": {
+    "triggers": [
+      {
+        "id": "firmware_update_available",
+        "title": {
+          "en": "A firmware update is available"
+        },
+        "hint": {
+          "en": "Konnected has published a newer build for this GDO blaQ. Fires once per new version."
+        },
+        "tokens": [
+          {
+            "name": "installed",
+            "type": "string",
+            "title": {
+              "en": "Installed version"
+            },
+            "example": "1.7.1"
+          },
+          {
+            "name": "latest",
+            "type": "string",
+            "title": {
+              "en": "Latest version"
+            },
+            "example": "1.7.2"
+          }
+        ],
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=blaq"
+          }
+        ]
       }
     ]
   },
@@ -584,6 +622,36 @@
                 "ko": "비밀번호"
               },
               "value": ""
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "label": {
+            "en": "Firmware"
+          },
+          "children": [
+            {
+              "id": "firmware_installed",
+              "type": "label",
+              "label": {
+                "en": "Installed"
+              },
+              "value": "",
+              "hint": {
+                "en": "What the GDO blaQ reports over the ESPHome native API."
+              }
+            },
+            {
+              "id": "firmware_latest",
+              "type": "label",
+              "label": {
+                "en": "Latest from Konnected"
+              },
+              "value": "",
+              "hint": {
+                "en": "Newest stable build for this model on github.com/konnected-io/konnected-esphome, checked on connect and daily. Homey only tells you; update with ESPHome."
+              }
             }
           ]
         }

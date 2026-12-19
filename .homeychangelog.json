@@ -22,5 +22,8 @@
   },
   "1.2.1": {
     "en": "\"Motor running\" now follows the door while it opens or closes (the opener's own motor sensor does not report on all models)."
+  },
+  "1.2.2": {
+    "en": "Shows installed and latest GDO blaQ firmware in the device settings and tells you when Konnected publishes a newer build (notification and a flow trigger)."
   }
 }

@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.2.2] - 2026-12-19
+
+### Added
+- **Firmware check.** On every native API connect and once a day the app compares the firmware the GDO blaQ
+  reports (ESPHome project name and version) with the newest stable build for the same model in Konnected's
+  releases on GitHub. Device settings show both versions under "Firmware". When a newer build appears, Homey
+  sends one notification and fires the new flow trigger "A firmware update is available" (tokens: installed,
+  latest), once per version. The app does not flash anything; update with ESPHome.
+
 ## [1.2.1] - 2026-12-06
 
 ### Fixed

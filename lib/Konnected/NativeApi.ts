@@ -81,6 +81,11 @@ export class NativeApi extends Api {
       this.client = client;
 
       client.on('newEntity', (entity: any) => this.onNewEntity(entity));
+      client.on('deviceInfo', (info: any) => this.emit(ApiEvents.Firmware, {
+        projectName: String(info?.projectName || ''),
+        projectVersion: String(info?.projectVersion || ''),
+        esphomeVersion: String(info?.esphomeVersion || ''),
+      }));
       client.on('initialized', () => {
         this.emit(ApiEvents.Log, `Native API connected to ${this.ipAddress}:${this.nativePort}`);
         if (!settled) {

@@ -3,8 +3,15 @@
 import * as Konnected from '../../lib/Konnected';
 import { KonnectedDevice } from '../KonnectedDevice';
 import Capabilities, { RetiredCapabilities } from './Capabilities';
+import * as FirmwareCheck from '../../lib/Konnected/FirmwareCheck';
+
+type FirmwareInfo = { projectName: string, projectVersion: string, esphomeVersion: string };
+const FIRMWARE_CHECK_MS = 24 * 60 * 60 * 1000;
 
 class Device extends KonnectedDevice {
+
+  private firmware: FirmwareInfo | null = null;
+  private firmwareTimer: NodeJS.Timeout | null = null;
 
   /**
    * onInit is called when the device is initialized.
@@ -20,6 +27,13 @@ class Device extends KonnectedDevice {
     // Logging
     this.bindApi(() => this.api.on(Konnected.Events.Log, (message: string) => this.log(message)));
     this.bindApi(() => this.api.on(Konnected.Events.Error, (error: Error) => this.log(error?.message || 'An error occurred.')));
+
+    // Firmware: compare what the device runs with Konnected's latest build, on every connect and once a day.
+    this.bindApi(() => this.api.on(Konnected.Events.Firmware, async (info: FirmwareInfo) => {
+      this.firmware = info;
+      await this.checkFirmware();
+    }));
+    this.firmwareTimer = this.homey.setInterval(() => { this.checkFirmware().catch(() => undefined); }, FIRMWARE_CHECK_MS);
 
     // Check if this is a manual device that needs connection triggering
     const deviceData = this.getData();
@@ -159,6 +173,37 @@ class Device extends KonnectedDevice {
     }));
   }
 
+
+  /** Shows installed and latest firmware in the device settings; notifies once per new version. */
+  private async checkFirmware(): Promise<void> {
+    const fw = this.firmware;
+    if (!fw?.projectVersion) return;
+    let latest: FirmwareCheck.Firmware | null = null;
+    try {
+      latest = FirmwareCheck.latestFor(await FirmwareCheck.fetchReleases(), fw.projectName);
+    } catch (error) {
+      this.log('Firmware check failed:', (error as Error)?.message);
+    }
+    await this.setSettings({
+      firmware_installed: `${fw.projectVersion} (ESPHome ${fw.esphomeVersion || '?'})`,
+      firmware_latest: latest ? `${latest.version} (release ${latest.release})` : 'not known',
+    }).catch((error: Error) => this.log('Could not show firmware versions:', error.message));
+    if (!latest || FirmwareCheck.compareVersions(latest.version, fw.projectVersion) <= 0) return;
+    if (this.getStoreValue('firmware_notified') === latest.version) return;
+    await this.setStoreValue('firmware_notified', latest.version);
+    this.log(`Firmware ${latest.version} available, device runs ${fw.projectVersion}`);
+    await this.homey.notifications.createNotification({
+      excerpt: `**${this.getName()}**: GDO blaQ firmware ${latest.version} is available (this one runs ${fw.projectVersion}). Update it with ESPHome.`,
+    }).catch((error: Error) => this.log('Notification failed:', error.message));
+    await this.homey.flow.getDeviceTriggerCard('firmware_update_available')
+      .trigger(this, { installed: fw.projectVersion, latest: latest.version })
+      .catch((error: Error) => this.log('Flow trigger failed:', error.message));
+  }
+
+  async onDeleted() {
+    if (this.firmwareTimer) this.homey.clearInterval(this.firmwareTimer);
+    await super.onDeleted();
+  }
 }
 
 export default Device;

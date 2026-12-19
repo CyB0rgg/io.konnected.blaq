@@ -1,0 +1,31 @@
+{
+  "triggers": [
+    {
+      "id": "firmware_update_available",
+      "title": {
+        "en": "A firmware update is available"
+      },
+      "hint": {
+        "en": "Konnected has published a newer build for this GDO blaQ. Fires once per new version."
+      },
+      "tokens": [
+        {
+          "name": "installed",
+          "type": "string",
+          "title": {
+            "en": "Installed version"
+          },
+          "example": "1.7.1"
+        },
+        {
+          "name": "latest",
+          "type": "string",
+          "title": {
+            "en": "Latest version"
+          },
+          "example": "1.7.2"
+        }
+      ]
+    }
+  ]
+}
